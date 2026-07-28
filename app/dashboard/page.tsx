@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { applications } from "@/lib/applications";
 import {
   Chart as ChartJS,
   ArcElement,
@@ -13,15 +14,28 @@ ChartJS.register(ArcElement, Tooltip, Legend);
 
 export default function DashboardPage() {
   const stats = {
-    total: 15,
-    applied: 6,
-    interview: 4,
-    offer: 2,
-    rejected: 3,
+    total: applications.length,
+
+    applied: applications.filter(
+      (job) => job.status === "Applied"
+    ).length,
+
+    interview: applications.filter(
+      (job) => job.status === "Interview"
+    ).length,
+
+    offer: applications.filter(
+      (job) => job.status === "Offer"
+    ).length,
+
+    rejected: applications.filter(
+      (job) => job.status === "Rejected"
+    ).length,
   };
 
   const chartData = {
     labels: ["Applied", "Interview", "Offer", "Rejected"],
+
     datasets: [
       {
         data: [
@@ -30,39 +44,18 @@ export default function DashboardPage() {
           stats.offer,
           stats.rejected,
         ],
+
         backgroundColor: [
           "#3b82f6",
           "#eab308",
           "#22c55e",
           "#ef4444",
         ],
+
         borderWidth: 0,
       },
     ],
   };
-
-  const recentApplications = [
-    {
-      company: "OpenZeppelin",
-      role: "Solidity Developer",
-      status: "Applied",
-    },
-    {
-      company: "Chainlink Labs",
-      role: "Smart Contract Developer",
-      status: "Interview",
-    },
-    {
-      company: "Consensys",
-      role: "Blockchain Developer",
-      status: "Offer",
-    },
-    {
-      company: "Polygon Labs",
-      role: "Solidity Developer",
-      status: "Rejected",
-    },
-  ];
 
   return (
     <div className="space-y-8">
@@ -70,6 +63,7 @@ export default function DashboardPage() {
       {/* Header */}
 
       <div className="flex items-center justify-between">
+
         <div>
           <h1 className="text-4xl font-bold text-white">
             Dashboard
@@ -86,41 +80,74 @@ export default function DashboardPage() {
         >
           + New Application
         </Link>
+
       </div>
 
       {/* Statistics */}
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
 
-        <div className="bg-[#111827] rounded-2xl border border-slate-800 p-6">
+        <Link
+          href="/dashboard/applications"
+          className="bg-[#111827] rounded-2xl border border-slate-800 p-6 hover:border-blue-500 hover:scale-[1.03] transition-all duration-300 cursor-pointer"
+        >
           <p className="text-slate-400">Applications</p>
-          <h2 className="text-4xl font-bold text-blue-400 mt-3">
-            {stats.total}
-          </h2>
-        </div>
 
-        <div className="bg-[#111827] rounded-2xl border border-slate-800 p-6">
+          <div className="flex items-end justify-between mt-3">
+            <h2 className="text-4xl font-bold text-blue-400">
+              {stats.total}
+            </h2>
+
+            <span className="text-2xl">📄</span>
+          </div>
+        </Link>
+
+        <Link
+          href="/dashboard/interviews"
+          className="bg-[#111827] rounded-2xl border border-slate-800 p-6 hover:border-yellow-500 hover:scale-[1.03] transition-all duration-300 cursor-pointer"
+        >
           <p className="text-slate-400">Interviews</p>
-          <h2 className="text-4xl font-bold text-yellow-400 mt-3">
-            {stats.interview}
-          </h2>
-        </div>
 
-        <div className="bg-[#111827] rounded-2xl border border-slate-800 p-6">
+          <div className="flex items-end justify-between mt-3">
+            <h2 className="text-4xl font-bold text-yellow-400">
+                {stats.interview}
+            </h2>
+
+            <span className="text-2xl">📅</span>
+          </div>
+        </Link>
+
+        <Link
+          href="/dashboard/offers"
+          className="bg-[#111827] rounded-2xl border border-slate-800 p-6 hover:border-green-500 hover:scale-[1.03] transition-all duration-300 cursor-pointer"
+        >
           <p className="text-slate-400">Offers</p>
-          <h2 className="text-4xl font-bold text-green-400 mt-3">
-            {stats.offer}
-          </h2>
-        </div>
 
-        <div className="bg-[#111827] rounded-2xl border border-slate-800 p-6">
+          <div className="flex items-end justify-between mt-3">
+            <h2 className="text-4xl font-bold text-green-400">
+              {stats.offer}
+            </h2>
+
+            <span className="text-2xl">🎉</span>
+          </div>
+        </Link>
+
+        <Link
+          href="/dashboard/rejected"
+          className="bg-[#111827] rounded-2xl border border-slate-800 p-6 hover:border-red-500 hover:scale-[1.03] transition-all duration-300 cursor-pointer"
+        >
           <p className="text-slate-400">Rejected</p>
-          <h2 className="text-4xl font-bold text-red-400 mt-3">
-            {stats.rejected}
-          </h2>
-        </div>
 
-      </div>
+          <div className="flex items-end justify-between mt-3">
+            <h2 className="text-4xl font-bold text-red-400">
+              {stats.rejected}
+            </h2>
+
+            <span className="text-2xl">❌</span>
+          </div>
+        </Link>
+
+    </div>
 
       {/* Chart + Summary */}
 
@@ -193,10 +220,10 @@ export default function DashboardPage() {
 
         <div className="divide-y divide-slate-800">
 
-          {recentApplications.map((job, index) => (
+          {applications.slice(0, 4).map((job) => (
 
             <div
-              key={index}
+              key={job.id}
               className="flex items-center justify-between p-6 hover:bg-slate-800 transition"
             >
 

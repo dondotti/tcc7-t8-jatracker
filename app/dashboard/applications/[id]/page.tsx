@@ -1,3 +1,7 @@
+import Link from "next/link";
+import ApplicationActions from "@/components/ApplicationActions";
+import { applications } from "@/lib/applications";
+
 export default async function ApplicationDetails({
   params,
 }: {
@@ -5,95 +9,66 @@ export default async function ApplicationDetails({
 }) {
   const { id } = await params;
 
-  const applications = [
-  {
-    id: "1",
-    company: "OpenZeppelin",
-    role: "Solidity Developer",
-    blockchain: "Ethereum",
-    workType: "Remote",
-    status: "Applied",
-    github: "https://github.com/dynamightmpire",
-    portfolio: "https://portfolio.com",
-    resume: "Resume-v3.pdf",
-    jobUrl: "https://www.openzeppelin.com/careers",
-    notes: "Applied through company careers page.",
-  },
-  {
-    id: "2",
-    company: "Chainlink Labs",
-    role: "Smart Contract Developer",
-    blockchain: "Ethereum",
-    workType: "Remote",
-    status: "Interview",
-    github: "https://github.com/dynamightmpire",
-    portfolio: "https://portfolio.com",
-    resume: "Resume-v3.pdf",
-    jobUrl: "https://chain.link/careers",
-    notes: "Technical interview scheduled.",
-  },
-  {
-    id: "3",
-    company: "Consensys",
-    role: "Blockchain Developer",
-    blockchain: "Ethereum",
-    workType: "Hybrid",
-    status: "Offer",
-    github: "https://github.com/dynamightmpire",
-    portfolio: "https://portfolio.com",
-    resume: "Resume-v3.pdf",
-    jobUrl: "https://consensys.io/careers",
-    notes: "Offer received. Awaiting response.",
-  },
-  {
-    id: "4",
-    company: "Polygon Labs",
-    role: "Solidity Developer",
-    blockchain: "Polygon",
-    workType: "Remote",
-    status: "Rejected",
-    github: "https://github.com/dynamightmpire",
-    portfolio: "https://portfolio.com",
-    resume: "Resume-v3.pdf",
-    jobUrl: "https://polygon.technology/careers",
-    notes: "Application was not shortlisted.",
-  },
-  {
-    id: "5",
-    company: "Arbitrum Foundation",
-    role: "Smart Contract Engineer",
-    blockchain: "Arbitrum",
-    workType: "Remote",
-    status: "Applied",
-    github: "https://github.com/dynamightmpire",
-    portfolio: "https://portfolio.com",
-    resume: "Resume-v3.pdf",
-    jobUrl: "https://arbitrum.foundation",
-    notes: "Waiting for recruiter feedback.",
-  },
-];
-
-const application = applications.find((app) => app.id === id);
-
-if (!application) {
-  return (
-    <div className="text-white text-center mt-20">
-      Application not found.
-    </div>
+  const application = applications.find(
+    (app) => app.id === Number(id)
   );
- }
+
+  if (!application) {
+    return (
+      <div className="text-white text-center mt-20">
+        <h1 className="text-3xl font-bold">
+          Application Not Found
+        </h1>
+
+        <p className="text-slate-400 mt-3">
+          The application you are looking for does not exist.
+        </p>
+
+        <Link
+          href="/dashboard/applications"
+          className="inline-block mt-8 bg-purple-600 hover:bg-purple-700 px-6 py-3 rounded-xl transition"
+        >
+          ← Back to Applications
+        </Link>
+      </div>
+    );
+  }
 
   return (
-    <div className="max-w-5xl mx-auto text-white">
-      <h1 className="text-4xl font-bold mb-2">
-        {application.company}
-      </h1>
+    <div className="max-w-5xl mx-auto text-white space-y-8">
 
-      <p className="text-slate-400 mb-8">
-        {application.role}
-      </p>
+      {/* Top Navigation */}
 
-      <div className="bg-[#111827] rounded-2xl p-8 space-y-6">
+      <Link
+        href="/dashboard/applications"
+        className="inline-flex items-center text-purple-400 hover:text-purple-300 transition"
+      >
+        ← Back to Applications
+      </Link>
+
+      {/* Header */}
+
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+
+        <div>
+
+          <h1 className="text-4xl font-bold">
+            {application.company}
+          </h1>
+
+          <p className="text-slate-400 mt-2 text-lg">
+            {application.role}
+          </p>
+
+        </div>
+
+       <ApplicationActions company={application.company} />
+
+      </div>
+
+      {/* Details Card */}
+
+      <div className="bg-[#111827] rounded-2xl p-8 border border-slate-800 space-y-8">
 
         <div className="grid md:grid-cols-2 gap-6">
 
@@ -109,7 +84,7 @@ if (!application) {
             {application.status}
           </InfoCard>
 
-          <InfoCard title="Resume">
+          <InfoCard title="Resume Version">
             {application.resume}
           </InfoCard>
 
@@ -117,7 +92,8 @@ if (!application) {
             <a
               href={application.github}
               target="_blank"
-              className="text-purple-400 hover:underline"
+              rel="noopener noreferrer"
+              className="text-purple-400 hover:underline break-all"
             >
               {application.github}
             </a>
@@ -127,7 +103,8 @@ if (!application) {
             <a
               href={application.portfolio}
               target="_blank"
-              className="text-purple-400 hover:underline"
+              rel="noopener noreferrer"
+              className="text-purple-400 hover:underline break-all"
             >
               {application.portfolio}
             </a>
@@ -136,30 +113,36 @@ if (!application) {
         </div>
 
         <div>
-          <h2 className="text-lg font-semibold mb-2">
+
+          <h2 className="text-lg font-semibold mb-3">
             Job URL
           </h2>
 
           <a
             href={application.jobUrl}
             target="_blank"
-            className="text-purple-400 hover:underline"
+            rel="noopener noreferrer"
+            className="text-purple-400 hover:underline break-all"
           >
             {application.jobUrl}
           </a>
+
         </div>
 
         <div>
-          <h2 className="text-lg font-semibold mb-2">
+
+          <h2 className="text-lg font-semibold mb-3">
             Notes
           </h2>
 
-          <p className="text-slate-300">
+          <div className="bg-slate-900 rounded-xl p-5 text-slate-300 leading-7">
             {application.notes}
-          </p>
+          </div>
+
         </div>
 
       </div>
+
     </div>
   );
 }
@@ -172,14 +155,16 @@ function InfoCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="bg-slate-900 rounded-xl p-5">
+    <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
+
       <p className="text-slate-400 text-sm mb-2">
         {title}
       </p>
 
-      <div className="font-medium">
+      <div className="font-medium break-all">
         {children}
       </div>
+
     </div>
   );
 }

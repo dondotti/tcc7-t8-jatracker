@@ -3,21 +3,25 @@
 import { useState } from "react";
 
 export default function AddApplicationPage() {
+  const [loading, setLoading] = useState(false);
+
   const [formData, setFormData] = useState({
-  company: "",
-  role: "",
-  blockchain: "Ethereum",
-  workType: "Remote",
-  status: "Applied",
-  jobUrl: "",
-  github: "",
-  portfolio: "",
-  resume: "",
-  notes: "",
+    company: "",
+    role: "",
+    blockchain: "Ethereum",
+    workType: "Remote",
+    status: "Applied",
+    jobUrl: "",
+    github: "",
+    portfolio: "",
+    resume: "",
+    notes: "",
   });
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+    >
   ) => {
     setFormData({
       ...formData,
@@ -25,12 +29,38 @@ export default function AddApplicationPage() {
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    setLoading(true);
+
+    if (!formData.company || !formData.role) {
+      alert("Company and Role are required.");
+      setLoading(false);
+      return;
+    }
 
     console.log(formData);
 
-    alert("Application saved! (Frontend only)");
+    // Temporary fake API request
+    await new Promise((resolve) => setTimeout(resolve, 1200));
+
+    alert("Application saved!");
+
+    setFormData({
+      company: "",
+      role: "",
+      blockchain: "Ethereum",
+      workType: "Remote",
+      status: "Applied",
+      jobUrl: "",
+      github: "",
+      portfolio: "",
+      resume: "",
+      notes: "",
+    });
+
+    setLoading(false);
   };
 
   return (
@@ -72,26 +102,29 @@ export default function AddApplicationPage() {
           </div>
 
           <div>
-            <label className="block mb-2">Blockchain Ecosystem</label>
+            <label className="block mb-2">
+              Blockchain Ecosystem
+            </label>
 
             <select
-                name="blockchain"
-                value={formData.blockchain}
-                onChange={handleChange}
-                className="w-full rounded-lg bg-slate-900 border border-slate-700 px-4 py-3"
+              name="blockchain"
+              value={formData.blockchain}
+              onChange={handleChange}
+              className="w-full rounded-lg bg-slate-900 border border-slate-700 px-4 py-3"
             >
-                <option>Ethereum</option>
-                <option>Base</option>
-                <option>Polygon</option>
-                <option>Arbitrum</option>
-                <option>Optimism</option>
-                <option>BNB Chain</option>
-                <option>Solana</option>
+              <option>Ethereum</option>
+              <option>Base</option>
+              <option>Polygon</option>
+              <option>Arbitrum</option>
+              <option>Optimism</option>
+              <option>BNB Chain</option>
+              <option>Solana</option>
             </select>
           </div>
 
           <div>
             <label className="block mb-2">Work Type</label>
+
             <select
               name="workType"
               value={formData.workType}
@@ -104,44 +137,51 @@ export default function AddApplicationPage() {
             </select>
           </div>
 
-            <div>
-                <label className="block mb-2">GitHub Profile</label>
+          <div>
+            <label className="block mb-2">
+              GitHub Profile
+            </label>
 
-                <input
-                    name="github"
-                    value={formData.github}
-                    onChange={handleChange}
-                    placeholder="https://github.com/yourusername"
-                    className="w-full rounded-lg bg-slate-900 border border-slate-700 px-4 py-3"
-                />
-            </div>
+            <input
+              name="github"
+              value={formData.github}
+              onChange={handleChange}
+              placeholder="https://github.com/yourusername"
+              className="w-full rounded-lg bg-slate-900 border border-slate-700 px-4 py-3"
+            />
+          </div>
 
-            <div>
-              <label className="block mb-2">Portfolio Website</label>
+          <div>
+            <label className="block mb-2">
+              Portfolio Website
+            </label>
 
-              <input
-                name="portfolio"
-                value={formData.portfolio}
-                onChange={handleChange}
-                placeholder="https://yourportfolio.com"
-                className="w-full rounded-lg bg-slate-900 border border-slate-700 px-4 py-3"
-              />
-            </div>
+            <input
+              name="portfolio"
+              value={formData.portfolio}
+              onChange={handleChange}
+              placeholder="https://yourportfolio.com"
+              className="w-full rounded-lg bg-slate-900 border border-slate-700 px-4 py-3"
+            />
+          </div>
 
-            <div>
-              <label className="block mb-2">Resume Version</label>
+          <div>
+            <label className="block mb-2">
+              Resume Version
+            </label>
 
-              <input
-                name="resume"
-                value={formData.resume}
-                onChange={handleChange}
-                placeholder="Resume-v3.pdf"
-                className="w-full rounded-lg bg-slate-900 border border-slate-700 px-4 py-3"
-              />
-            </div>
+            <input
+              name="resume"
+              value={formData.resume}
+              onChange={handleChange}
+              placeholder="Resume-v3.pdf"
+              className="w-full rounded-lg bg-slate-900 border border-slate-700 px-4 py-3"
+            />
+          </div>
 
           <div>
             <label className="block mb-2">Status</label>
+
             <select
               name="status"
               value={formData.status}
@@ -158,7 +198,10 @@ export default function AddApplicationPage() {
         </div>
 
         <div>
-          <label className="block mb-2">Job URL</label>
+          <label className="block mb-2">
+            Job URL
+          </label>
+
           <input
             name="jobUrl"
             value={formData.jobUrl}
@@ -169,7 +212,10 @@ export default function AddApplicationPage() {
         </div>
 
         <div>
-          <label className="block mb-2">Notes</label>
+          <label className="block mb-2">
+            Notes
+          </label>
+
           <textarea
             rows={5}
             name="notes"
@@ -181,11 +227,15 @@ export default function AddApplicationPage() {
         </div>
 
         <div className="flex justify-end">
+
           <button
-            className="bg-purple-600 hover:bg-purple-700 transition px-8 py-3 rounded-xl font-semibold"
+            type="submit"
+            disabled={loading}
+            className="bg-purple-600 hover:bg-purple-700 disabled:bg-purple-900 disabled:cursor-not-allowed transition px-8 py-3 rounded-xl font-semibold"
           >
-            Save Application
+            {loading ? "Saving..." : "Save Application"}
           </button>
+
         </div>
 
       </form>

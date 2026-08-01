@@ -1,13 +1,16 @@
 "use client";
 
+import ProtectedRoute from "@/components/ProtectedRoute";
 import Link from "next/link";
 import { applications } from "@/lib/applications";
+
 import {
   Chart as ChartJS,
   ArcElement,
   Tooltip,
   Legend,
 } from "chart.js";
+
 import { Doughnut } from "react-chartjs-2";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
@@ -58,7 +61,8 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="space-y-8">
+    <ProtectedRoute>
+      <div className="space-y-8">
 
       {/* Header */}
 
@@ -270,5 +274,6 @@ export default function DashboardPage() {
       </div>
 
     </div>
-  );
+  </ProtectedRoute>
+ );
 }

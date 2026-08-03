@@ -1,18 +1,34 @@
 "use client";
 
-import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { connectWallet } from "@/lib/web3";
+import { useWallet } from "@/context/WalletContext";
 
 export default function WalletConnect() {
-  const [address, setAddress] = useState("");
+  const router = useRouter();
+
+  const {
+    address,
+    connect,
+    disconnect,
+  } = useWallet();
 
   const handleConnect = async () => {
-    const { address } = await connectWallet();
-    setAddress(address);
+    try {
+      const wallet = await connectWallet();
+
+      connect(wallet.address);
+
+      router.push("/dashboard");
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   const handleDisconnect = () => {
-    setAddress("");
+    disconnect();
+
+    router.push("/");
   };
 
   return (
@@ -20,14 +36,14 @@ export default function WalletConnect() {
       {address ? (
         <button
           onClick={handleDisconnect}
-          className="bg-red-600 text-white px-4 py-2 rounded"
+          className="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-lg transition"
         >
-          Disconnect ({address.slice(0, 6)}...)
+          Disconnect ({address.slice(0, 6)}...{address.slice(-4)})
         </button>
       ) : (
         <button
           onClick={handleConnect}
-          className="bg-black text-white px-4 py-2 rounded"
+          className="bg-purple-600 hover:bg-purple-700 text-white px-5 py-2 rounded-lg transition"
         >
           Connect Wallet
         </button>

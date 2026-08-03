@@ -1,6 +1,23 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.33;
 
+interface IIdentity {
+    enum IdentityStatus {
+        None,
+        Active,
+        Revoked
+    }
+
+    function identityExists(address wallet)
+        external
+        view
+        returns (bool);
+
+    function getIdentityStatus(address wallet)
+        external
+        view
+        returns (IdentityStatus);
+}
 /**
  * @title Application
  * @author JAT Team
@@ -27,6 +44,12 @@ pragma solidity ^0.8.33;
  */
 contract Application {
 
+    IIdentity public immutable identity;
+
+        constructor(address identityAddress) {
+        identity = IIdentity(identityAddress);
+    }
+
     /*//////////////////////////////////////////////////////////////
                                 ERRORS
     //////////////////////////////////////////////////////////////*/
@@ -39,6 +62,7 @@ contract Application {
     error InvalidStatusTransition();
     error StatusAlreadySet();
     error InvalidIndex();
+    error IdentityRequired();
 
     /*//////////////////////////////////////////////////////////////
                                 ENUMS
@@ -410,6 +434,12 @@ contract Application {
         external
         validHash(applicationHash)
     {
+                if (
+            !identity.identityExists(msg.sender) ||
+            identity.getIdentityStatus(msg.sender) != IIdentity.IdentityStatus.Active
+        ) {
+            revert IdentityRequired();
+        }
         uint256 applicationId = nextApplicationId;
 
         applications[applicationId] = ApplicationRecord({

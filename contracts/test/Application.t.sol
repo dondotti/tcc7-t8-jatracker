@@ -3,10 +3,12 @@ pragma solidity ^0.8.33;
 
 import {Test} from "forge-std/Test.sol";
 import {Application} from "../src/Application.sol";
+import {Identity} from "../src/Identity.sol";
 
 contract ApplicationTest is Test {
 
     Application internal application;
+    Identity internal identity;
 
     address internal alice = address(0x1);
     address internal bob = address(0x2);
@@ -15,8 +17,15 @@ contract ApplicationTest is Test {
         keccak256("application-1");
 
     function setUp() public {
-        application = new Application();
-    }
+    identity = new Identity();
+    application = new Application(address(identity));
+
+    vm.prank(alice);
+
+    identity.registerIdentity(
+        keccak256("alice-resume")
+    );
+}
 
     function testRegisterApplication() public {
 
@@ -35,6 +44,34 @@ contract ApplicationTest is Test {
             uint256(Application.ApplicationStatus.Applied)
         );
     }
+
+    function testCannotRegisterApplicationWithoutIdentity() public {
+
+    vm.prank(bob);
+
+    vm.expectRevert(
+        Application.IdentityRequired.selector
+    );
+
+    application.registerApplication(HASH);
+}
+
+function testIdentityHolderCanRegisterApplication() public {
+
+    vm.prank(alice);
+
+    application.registerApplication(HASH);
+
+    Application.ApplicationRecord memory record =
+        application.getApplicationById(1);
+
+    assertEq(record.applicant, alice);
+    assertEq(record.applicationHash, HASH);
+    assertEq(
+        uint256(record.status),
+        uint256(Application.ApplicationStatus.Applied)
+    );
+}
 
     function testCannotRegisterZeroHash() public {
 

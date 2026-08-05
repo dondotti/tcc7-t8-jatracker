@@ -23,6 +23,11 @@ export default function Sidebar() {
       icon: "➕",
     },
     {
+      name: "Identity",
+      href: "/dashboard/identity",
+      icon: "🪪",
+    },
+    {
       name: "Interviews",
       href: "/dashboard/interviews",
       icon: "📅",

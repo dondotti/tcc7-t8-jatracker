@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { ethers } from "ethers";
+import { getApplicationContract } from "@/lib/application";
 
 export default function AddApplicationPage() {
   const [loading, setLoading] = useState(false);
@@ -14,7 +16,7 @@ export default function AddApplicationPage() {
     jobUrl: "",
     github: "",
     portfolio: "",
-    resume: "",
+    resumeFile: null as File | null,
     notes: "",
   });
 
@@ -27,6 +29,19 @@ export default function AddApplicationPage() {
       ...formData,
       [e.target.name]: e.target.value,
     });
+  };
+
+  const handleResumeUpload = (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+
+    if (file) {
+      setFormData({
+        ...formData,
+        resumeFile: file,
+      });
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -42,10 +57,38 @@ export default function AddApplicationPage() {
 
     console.log(formData);
 
-    // Temporary fake API request
-    await new Promise((resolve) => setTimeout(resolve, 1200));
+    if (formData.resumeFile) {
+      console.log(formData.resumeFile.name);
+    }
 
-    alert("Application saved!");
+    try {
+      const contract = await getApplicationContract();
+
+      const applicationData = JSON.stringify({
+        company: formData.company,
+        role: formData.role,
+        blockchain: formData.blockchain,
+        workType: formData.workType,
+        status: formData.status,
+        github: formData.github,
+        portfolio: formData.portfolio,
+        jobUrl: formData.jobUrl,
+        notes: formData.notes,
+      });
+
+      const applicationHash = ethers.keccak256(
+        ethers.toUtf8Bytes(applicationData)
+      );
+
+      const tx = await contract.registerApplication(applicationHash);
+
+      await tx.wait();
+
+      alert("Application successfully registered on the blockchain!");
+    } catch (error) {
+      console.error(error);
+      alert("Transaction failed.");
+    }
 
     setFormData({
       company: "",
@@ -56,7 +99,7 @@ export default function AddApplicationPage() {
       jobUrl: "",
       github: "",
       portfolio: "",
-      resume: "",
+      resumeFile: null,
       notes: "",
     });
 
@@ -167,16 +210,21 @@ export default function AddApplicationPage() {
 
           <div>
             <label className="block mb-2">
-              Resume Version
+              Upload Resume (PDF)
             </label>
 
             <input
-              name="resume"
-              value={formData.resume}
-              onChange={handleChange}
-              placeholder="Resume-v3.pdf"
-              className="w-full rounded-lg bg-slate-900 border border-slate-700 px-4 py-3"
+              type="file"
+              accept=".pdf"
+              onChange={handleResumeUpload}
+              className="w-full rounded-lg bg-slate-900 border border-slate-700 px-4 py-3 file:bg-purple-600 file:text-white file:border-0 file:px-4 file:py-2 file:rounded-md"
             />
+
+            {formData.resumeFile && (
+              <p className="text-green-400 mt-2 text-sm">
+                Selected: {formData.resumeFile.name}
+              </p>
+            )}
           </div>
 
           <div>

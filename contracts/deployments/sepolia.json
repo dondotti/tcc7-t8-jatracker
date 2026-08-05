@@ -1,0 +1,12 @@
+{
+  "network": "Sepolia",
+  "chainId": 11155111,
+  "contracts": {
+    "Identity": {
+      "address": "0x189219E5ecd4B0AfddbA34BE8c110712CAF2d2cc"
+    },
+    "Application": {
+      "address": "0xE599f95ccb35600C790b95c1b734966dE73d290C"
+    }
+  }
+}

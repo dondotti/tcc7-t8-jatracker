@@ -1,5 +1,5 @@
 import { ethers } from "ethers";
-import ApplicationABI from "../contracts/out/Application.sol/Application.json";
+import ApplicationABI from "../contracts/Application.abi.json";
 
 const CONTRACT_ADDRESS =
   process.env.NEXT_PUBLIC_APPLICATION_ADDRESS!;

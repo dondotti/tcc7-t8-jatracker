@@ -1,5 +1,5 @@
 import { ethers } from "ethers";
-import IdentityABI from "../contracts/out/Identity.sol/Identity.json";
+import IdentityABI from "../contracts/Identity.abi.json";
 
 const CONTRACT_ADDRESS =
   process.env.NEXT_PUBLIC_IDENTITY_CONTRACT!;

@@ -15,7 +15,7 @@ export async function getApplicationContract() {
 
   return new ethers.Contract(
     CONTRACT_ADDRESS,
-    ApplicationABI.abi,
+    ApplicationABI,
     signer
   );
 }

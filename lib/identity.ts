@@ -16,7 +16,7 @@ export async function getIdentityContract() {
 
   return new ethers.Contract(
     CONTRACT_ADDRESS,
-    IdentityABI.abi,
+    IdentityABI,
     signer
   );
 }

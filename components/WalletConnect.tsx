@@ -21,7 +21,14 @@ export default function WalletConnect() {
 
       router.push("/dashboard");
     } catch (error) {
-      console.error(error);
+      console.error("Wallet connection failed:", error);
+
+       const message =
+      error instanceof Error
+      ? error.message
+      : "Unknown wallet connection error";
+
+  alert(`Wallet connection failed:\n${message}`);
     }
   };
 

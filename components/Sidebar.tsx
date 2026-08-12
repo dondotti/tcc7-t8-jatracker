@@ -48,7 +48,7 @@ export default function Sidebar() {
     <aside className="w-72 bg-[#0B1120] border-r border-slate-800 min-h-screen p-6">
 
       <h1 className="text-2xl font-bold text-white mb-10">
-        🚀 Web3 Job Tracker
+        Web3 Job Tracker
       </h1>
 
       <p className="text-slate-500 text-sm mb-8">

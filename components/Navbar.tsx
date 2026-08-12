@@ -5,7 +5,7 @@ export default function Navbar() {
 
         <div>
           <h1 className="text-2xl font-bold text-white">
-            🚀 Web3 Job Tracker
+          Web3 Job Tracker
           </h1>
 
           <p className="text-sm text-slate-400">
